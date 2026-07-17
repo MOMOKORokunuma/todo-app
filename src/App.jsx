@@ -6,19 +6,19 @@ import './App.css'
 const initialTasks = [
   {
     id: 1,
-    title: 'UIデザインを確認する',
-    assignee: 'Momoko',
+    title: 'タスクの内容',
+    assignee: 'my name',
     team: 'Design',
     project: 'Todo App',
-    memo: '仕様を確認',
+    memo: 'ここにメモ書きができます',
     date: '2026-04-01',
     completed: false,
     flagged: true,
   },
   {
     id: 2,
-    title: '入力フォームを設計する',
-    assignee: 'Momoko',
+    title: 'UIレビュー',
+    assignee: 'team member-A',
     team: 'Design',
     project: 'Todo App',
     memo: '必要項目を整理',
@@ -29,7 +29,7 @@ const initialTasks = [
   {
     id: 3,
     title: 'FlutterFlow版と比較する',
-    assignee: 'Momoko',
+    assignee: 'my name',
     team: 'Design',
     project: 'Todo App',
     memo: '余白と配置を確認',
@@ -55,6 +55,7 @@ function App() {
     )
   }, [tasks])
   const [statusFilter, setStatusFilter] = useState('all')
+  const [taskView, setTaskView] = useState('my')
   const [editingTask, setEditingTask] = useState(null)
 
   function toggleTaskCompleted(taskId) {
@@ -92,29 +93,49 @@ function App() {
   }
 
   const filteredTasks = tasks.filter((task) => {
-    if (statusFilter === 'active') {
-      return !task.completed
-    }
-
-    if (statusFilter === 'completed') {
-      return task.completed
-    }
-
-    return true
+    const matchesTaskView =
+      taskView === 'my'
+        ? task.assignee === 'my name'
+        : true
+  
+    const matchesStatus =
+      statusFilter === 'active'
+        ? !task.completed
+        : statusFilter === 'completed'
+          ? task.completed
+          : true
+  
+    return matchesTaskView && matchesStatus
   })
 
   return (
     <main className="app">
       <section className="task-area">
-        <nav className="task-tabs" aria-label="Task view">
-          <button className="task-tab task-tab--active">
-            My Task
-          </button>
+      <nav className="task-tabs" aria-label="Task view">
+        <button
+          className={
+            taskView === 'my'
+             ? 'task-tab task-tab--active'
+             : 'task-tab'
+           }
+          type="button"
+          onClick={() => setTaskView('my')}
+          >
+          My Task
+         </button>
 
-          <button className="task-tab">
-            Team Task
-          </button>
-        </nav>
+         <button
+          className={
+            taskView === 'team'
+             ? 'task-tab task-tab--active'
+              : 'task-tab'
+           }
+    type="button"
+    onClick={() => setTaskView('team')}
+  >
+    Team Task
+  </button>
+</nav>
 
         <TaskFilters
          statusFilter={statusFilter}

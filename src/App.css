@@ -11,13 +11,25 @@
   min-width: 0;
 }
 
+
+
+.task-list-placeholder {
+  margin-top: 96px;
+  min-height: 400px;
+  padding: 24px;
+  border: 1px dashed #c4cada;
+  border-radius: 10px;
+  color: #8e96a8;
+}
+
 .task-tabs {
   display: flex;
   width: 400px;
-  border-bottom: 3px solid #c4cada;
+  border-bottom: 2px solid #c4cada;
 }
 
 .task-tab {
+  position: relative;
   flex: 1;
   padding: 8px 16px 14px;
   border: 0;
@@ -29,16 +41,17 @@
 }
 
 .task-tab--active {
-  color: #aeb5c9;
+  color: #49499a;
 }
 
-.task-list-placeholder {
-  margin-top: 96px;
-  min-height: 400px;
-  padding: 24px;
-  border: 1px dashed #c4cada;
-  border-radius: 10px;
-  color: #8e96a8;
+.task-tab--active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background-color: #49499a;
 }
 
 .task-form-panel {
@@ -75,7 +88,7 @@
 }
 
 .status-filter--active {
-  background: #aeb5c9;
+  background: #49499a;
 }
 
 .select-filter {

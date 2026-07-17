@@ -91,12 +91,14 @@ function TaskForm({
       <label className="form-field">
         <span>Assignee</span>
         <select
-          value={assignee}
-          onChange={(event) => setAssignee(event.target.value)}
+         value={assignee}
+         onChange={(event) => setAssignee(event.target.value)}
         >
-          <option value="">select...</option>
-          <option value="Momoko">Momoko</option>
+        <option value="">select...</option>
+        <option value="my name">my name</option>
+        <option value="team member-A">team member-A</option>
         </select>
+        
       </label>
 
       <label className="form-field">
@@ -107,6 +109,7 @@ function TaskForm({
         >
           <option value="">select...</option>
           <option value="Design">Design</option>
+          <option value="SNS">SNS</option>
         </select>
       </label>
 
